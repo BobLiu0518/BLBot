@@ -104,8 +104,9 @@ function attack($from, $target, $atTarget, $dreaming = false) {
 							$message = "你试图打劫 {$atTarget}，但反被 {$atTarget} 打伤。\n(住院 1 天，获赔精神损失费 10000 金币)";
 							break;
 						case 3:
-							decCredit($from, 200, true);
-							$message = "你在 {$atTarget} 家门口蹲他，但他一整天都没有出现。\n(支付车费 200 金币)";
+							$fare = date('Ymd') >= 20261201 ? 240 : 200;
+							decCredit($from, $fare, true);
+							$message = "你在 {$atTarget} 家门口蹲他，但他一整天都没有出现。\n(支付车费 {$fare} 金币)";
 							break;
 						case 4:
 							$data['status'] = 'arknights';
